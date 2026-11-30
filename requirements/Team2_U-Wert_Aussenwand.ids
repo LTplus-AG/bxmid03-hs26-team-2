@@ -4,7 +4,7 @@
         <title>Team 2: U-Wert Aussenwände</title>
     </info>
     <specifications>
-        <specification name="Aussenwand U-Wert vorhanden und ≤ 0.28 (GEG Anlage 1)" ifcVersion="IFC2X3 IFC4">
+        <specification name="Aussenwand U-Wert vorhanden und ≤ 0.28 (GModG Anlage 1)" ifcVersion="IFC2X3 IFC4">
             <applicability minOccurs="0" maxOccurs="unbounded">
                 <entity>
                     <name>
