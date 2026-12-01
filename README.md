@@ -98,6 +98,19 @@ Wandtyp «Timberframe internal wall - limestone», von innen nach aussen:
 | **Summe** | | | **5.907** | |
 
 U = 1 / 5.907 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»).
+Zweite Kontrolle: Wandtyp «Cavity wall masonry-limestone» (26 Wände), von innen nach aussen:
+
+| Schicht | d [m] | λ [W/(m·K)] | R [m²K/W] | Quelle |
+|---|---|---|---|---|
+| Rsi | | | 0.130 | DIN EN ISO 6946, Tab. 7 |
+| Kalkstein, weich, 1800 kg/m³ | 0.100 | 1.1 | 0.091 | DIN EN ISO 10456 Tab. 3 |
+| EPS, λD 0.035 | 0.100 | 0.036 | 2.778 | DIN 4108-4 Tab. 2 Z. 5.2 |
+| Luftschicht 40 mm, ruhend | 0.040 | | 0.180 | DIN EN ISO 6946, 6.9.2 und Tab. 8 |
+| Vormauerziegel, 1800 kg/m³ | 0.100 | 0.81 | 0.123 | DIN 4108-4 Tab. 1 Z. 4.1.1 |
+| Rse | | | 0.040 | DIN EN ISO 6946, Tab. 7 |
+| **Summe** | **0.340** | | **3.342** | |
+
+U = 1 / 3.342 = **0.299 W/(m²K)**, gerundet 0.30 > 0.28 → durchgefallen. Das Notebook rechnet denselben Wert (Abschnitt 6).
 
 ### Bezug zu unserer Heizlast-Doku (DIN EN 12831)
 Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit Φ_T = A × (U + ΔU_TB) × f_x × Δθ für jede Aussenwand (ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K, A = Netto-Wandfläche aus dem Modell): **Φ_T der Aussenwände ≈ 18.6 kW** bei 726 m² Wandfläche. Davon fallen 9.7 kW auf die 22 verdächtigen «Limestone 100»-Wände: Ein falsches `IsExternal` verfälscht also auch die Heizlast.
