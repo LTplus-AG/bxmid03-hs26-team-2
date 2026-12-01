@@ -154,9 +154,9 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Lilly_ | 28.11.26| ☑ |
 | 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
-| 12 | Notebook anpassen: «Facade plating» (Status «nicht gerechnet») überspringen, Handrechnung Abschnitt 5 auf Kalkstein | _Felix_ | | ☐ |
+| 12 | Notebook anpassen: «Facade plating» (Status «nicht gerechnet») überspringen, Handrechnung Abschnitt 5 auf Kalkstein | _Lilly_ |30.11.26 | ☑ |
 | 13 | Notebook neu laufen lassen; README, `results/` und Abschnitt 5 dieser Datei nachführen | _Name_ | | ☐ |
-| 14 | `requirements/anforderung.md`: Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | _Name_ | | ☐ |
+| 14 | `requirements/anforderung.md`: Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | _Felix_ | 30.11.26| ☑ |
 | 15 | `KI_USAGE.md`: KI-Hilfe vom 30.11. ergänzen (Prüfung aufbau.csv, IFC-Auswertung, README) | _Name_ | | ☐ |
 
 ---
