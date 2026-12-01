@@ -123,7 +123,7 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Not
 |---|---|---|---|
 | KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` |Felix und Lilly | alle 23 Zeilen «geprüft» |
 | KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | | Entscheid in `anforderung.md` |
-| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert) | Felix | Entscheid in `anforderung.md` |
+| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert). Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | Felix | Entscheid in `anforderung.md` |
 | KW 50 (07.12. bis 13.12.) | Notebook neu laufen lassen, falls sich Aufbau oder Grenzwert ändern | | `results/` aktuell, Lauf datiert |
 | KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | | Berichte in `results/` |
 | KW 50 | Befund an den Architekten: 37 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | | Befundliste in `results/` |
