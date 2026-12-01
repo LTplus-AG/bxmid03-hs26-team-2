@@ -1,7 +1,7 @@
 # Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
-**MVP v0.2** · Stand 01.122.2026 (v0.1 siehe unten)
+**MVP v0.2** · Stand 01.12.2026 (v0.1 siehe unten)
 
 ## Problem und Zielgruppe
 **Wer:** Informationsmanagement (BIM-Koordinator AN), zusammen mit der Bauphysik.
@@ -107,7 +107,7 @@ Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit �
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
 - **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
 - **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
-- **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. «Wir nutzen ihn bewusst als Prüfwert (Entscheid vom 30.11.2026).»
+- **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Wir nutzen ihn bewusst als Prüfwert (Entscheid vom 30.11.2026).
 - Der U-Wert ohne Wärmebrücken wird geprüft; ΔU_TB (0.10) geht nur in die Heizlast ein.
 - Lokal getestet mit IfcOpenShell 0.9.0 und ifctester aus dem IfcOpenShell-Repository; in Colab läuft die im Notebook angegebene Version 0.9.0.post1.
 - Nur Wände; Dach, Boden, Fenster fehlen noch. BCF-Befund noch nicht automatisiert.
@@ -117,7 +117,7 @@ Prüfung «U-Wert vorhanden» mit IFC-Lite 5.3.1 im Browser an einer Testwand: `
 
 ## Arbeitsplan bis Dezember
 
-Stand nach dem Zwischenpitch (17.11.2026). aufbau.csv geprüft, Grenzwert entschieden, Notebook-Lauf 01.12.2026 (0 / 8 / 0 von 70), Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert.
+Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert, `aufbau.csv` geprüft (30.11.), Grenzwert entschieden (GModG Anlage 1 Nr. 1.1), Notebook neu gelaufen (Lauf 01.12.2026, 0 / 8 / 0 von 70).
 
 | Woche | Aufgabe | Wer | Ergebnis (prüfbar) |
 |---|---|---|---|
