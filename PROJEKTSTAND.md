@@ -101,16 +101,16 @@ poster/                           noch leer (Vorlage Dozent)
 
 ---
 
-## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 28.11.2026, veraltet)
+## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 01.12.2026, veraltet)
 
 | Fall | IDS-Ergebnis |
 |---|---|
 | Modell ohne U-Werte | 0 von 70 bestanden |
 | positiv: U aus `aufbau.csv` | 8 von 70 bestanden (Timberframe, U = 0.169) |
-| negativ: Timberframe mit 40 mm statt 140 mm Mineralwolle | 0 von 70 bestanden (U = 0.319) |
+| negativ: Timberframe mit 40 mm statt 140 mm Mineralwolle | 0 von 70 bestanden (U = 0.320) |
 
 Grenzwert: U ≤ 0.28 W/(m²K), GModG Anlage 1 Nr. 1.1 (Referenzgebäude Wohngebäude, zu § 15 Abs. 1). Berechnung nach DIN EN ISO 6946, λ nach DIN 4108-4:2020-11 und DIN EN ISO 10456:2010-05.
-Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Aussenwände ca. 18.9 kW.
+Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Aussenwände ca. 18.6 kW.
 
 **Achtung:** Diese Zahlen stammen aus dem Lauf vom 28.11. Seither wurde `aufbau.csv` geändert (Kalkstein λ = 1.1, Facade plating nicht gerechnet). Die Zahlen gelten erst wieder nach dem nächsten Notebook-Lauf.
 
@@ -155,7 +155,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Name_ | | ☐ |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
 | 12 | Notebook anpassen: «Facade plating» (Status «nicht gerechnet») überspringen, Handrechnung Abschnitt 5 auf Kalkstein | _Lilly_ |30.11.26 | ☑ |
-| 13 | Notebook neu laufen lassen; README, `results/` und Abschnitt 5 dieser Datei nachführen | _Name_ | | ☐ |
+| 13 | Notebook neu laufen lassen; README, `results/` und Abschnitt 5 dieser Datei nachführen | _Lilly_ | | ☑ |
 | 14 | `requirements/anforderung.md`: Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | _Felix_ | 30.11.26| ☑ |
 | 15 | `KI_USAGE.md`: KI-Hilfe vom 30.11. ergänzen (Prüfung aufbau.csv, IFC-Auswertung, README) | _Name_ | | ☐ |
 
