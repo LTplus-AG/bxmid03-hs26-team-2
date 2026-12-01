@@ -1,7 +1,7 @@
 # Projektstand Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27
-Stand: **30.11.2026** 
+Stand: **01.12.2026** 
 
 Diese Datei beantwortet drei Fragen: **Wo stehen wir? Was liegt wo? Was ist noch offen?**
 
@@ -101,7 +101,7 @@ poster/                           noch leer (Vorlage Dozent)
 
 ---
 
-## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 01.12.2026, veraltet)
+## 5. Aktuelles Ergebnis (MVP v0.2, Lauf 01.12.2026,)
 
 | Fall | IDS-Ergebnis |
 |---|---|
@@ -147,7 +147,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 5b | Holzständer als inhomogene Schicht rechnen (DIN EN ISO 6946, 6.7.2)? Entscheid: nein, homogene Schichten (Absprache mit Dozent) | _Lilly_ |28.11.26 | ☑ |
 | 5c | Alle Normwerte im Original nachlesen (DIN EN ISO 6946, DIN 4108-4, DIN EN ISO 10456) |_Lilly_ | 03.11. | ☑ |
 | 6 | Eine Wand selbst von Hand nachrechnen (z.B. Cavity wall) und im README ergänzen | _Lilly_ | 28.11.26| ☑ |
-| 7 | 38 verdächtige Aussenwände: Befund für den Architekten formulieren (`IsExternal`) | _Lilly_ | 28.11.26| ☑ |
+| 7 | 37 verdächtige Aussenwände: Befund für den Architekten formulieren (`IsExternal`) | _Lilly_ | 28.11.26| ☑ |
 | 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Felix_ | | ☑ |
 | 9 | Notebook selbst einmal in Colab laufen lassen und Ergebnis vergleichen | _Lilly_ | | ☑ |
 | 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Name_ | | ☐ |
@@ -188,3 +188,4 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 11.11.2026 | _Name_ | Gegenprobe IFC-Lite am Original (70 geprüft, 0 bestanden, gleich wie ifctester); To-do 10b bis 10d neu |
 | 28.11.2026 | _Name_ | Zwischenpitch und Feedback eingetragen, To-do 5b, 9, 10b erledigt, Entscheid homogene Schichten |
 | 30.11.2026 | Lilly | `aufbau.csv` geprüft (To-do 1), To-do 4 abgeschlossen (GModG), Entscheide vom 30.11. eingetragen, To-do 12 bis 15 neu |
+| 01.12.2026 | Lilly | Notebook neu gelaufen (0 / 8 / 0 von 70), Ergebnisse und Doku aktualisiert, To-do 12 bis 14 erledigt |
