@@ -76,7 +76,7 @@ Ergebnis pro Wandtyp (positiver Fall):
 | Cavity wall masonry-limestone | 26 | 0.298 | durchgefallen |
 | Exterior wall, masonry + insulation 240mm | 2 | 0.308 | durchgefallen |
 | pl-iso-hsb 10-38-140-12 200 | 4 | 0.655 | durchgefallen |
-| Facade plating | 5 | 1.226 | nicht gerechnet |
+| Facade plating | 5 | nicht gerechnet | nicht gerechnet |
 | Reinforced concrete (LB) | 1 | 3.022 | durchgefallen |
 | Stone - brick | 2 | 3.408 | durchgefallen |
 | Limestone 100 | 22 | 3.690 | durchgefallen |
