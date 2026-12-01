@@ -37,6 +37,7 @@
 | Sperrholz 500 kg/m³ | λ = 0.13 W/(m·K) | DIN EN ISO 10456:2010-05 Tab. 3 |
 | Grenzwert Aussenwand | U ≤ 0.28 W/(m²K) | GModG Anlage 1 Nr. 1.1 (Referenzgebäude Wohngebäude, zu § 15 Abs. 1) |
 | Heizlast-Bezug | ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K | DIN EN 12831 NA, Tab. NA.2 und NA.26 (unsere Projektarbeit TH Lübeck 2025) |
+| Dämmstoff «Insulation - plastic hard» | EPS, λD 0.035 → λB 0.036 (Annahme, Entscheid 01.12.2026) | Modell nennt kein Produkt; Annahme bewusst nicht optimistisch gewählt; mit PU/PIR (λ 0.024) bestünde die Cavity wall (U 0.21). Produkt und λD sind von der Bauphysik zu liefern. DIN 4108-4:2020-11 Tab. 2 Z. 5.2 |
 
 Alle Normwerte am 03.11.2026 in den Originalnormen nachgelesen (DIN EN ISO 6946:2018-03, DIN 4108-4:2020-11, DIN EN ISO 10456:2010-05; Zugang über die Zentrale Hochschulbibliothek Lübeck). Übersicht: `results/rechnungen_wandtypen.md`.
 Am 30.11.2026 geprüft und ergänzt: Kalkstein nach DIN EN ISO 10456:2010-05 Tab. 3, Grenzwert nach GModG Anlage 1 Nr. 1.1 (GEG umbenannt in Gebäudemodernisierungsgesetz).
