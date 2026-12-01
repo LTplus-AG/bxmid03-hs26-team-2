@@ -1,7 +1,7 @@
 # Team 2 · U-Wert der Gebäudehülle
 
 BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
-**MVP v0.2** · Stand 30.11.2026 (v0.1 siehe unten)
+**MVP v0.2** · Stand 01.122.2026 (v0.1 siehe unten)
 
 ## Problem und Zielgruppe
 **Wer:** Informationsmanagement (BIM-Koordinator AN), zusammen mit der Bauphysik.
