@@ -132,6 +132,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | 30.11. | Hinterlüftungen konservativ als stark belüftet | Öffnungsfläche steht nicht im Modell; ergibt den höheren U-Wert |
 | 30.11. | Grenzwert GModG Anlage 1 Nr. 1.1 (Referenzwert 0.28) | GEG wurde zum GModG; Wert nachgelesen |
 | 30.11. | Schichtreihenfolge = Reihenfolge der `IfcMaterialList` im IFC | Modell liefert keine Schichtdicken und keinen Schichtaufbau |
+| 01.12. | Dämmstoff «plastic hard» = EPS, λD 0.035 (Annahme) | kein Produkt im Modell; nicht ergebnisgetrieben wählen; Produkt von Bauphysik einfordern |
 
 ---
 
@@ -140,7 +141,7 @@ Heizlast-Bezug (DIN EN 12831, wie in unserer Projektarbeit 2025): Φ_T der Ausse
 | # | Aufgabe | Wer | Bis | Erledigt |
 |---|---|---|---|---|
 | 1 | `aufbau.csv` prüfen: Quellen öffnen, Werte kontrollieren, `Status` auf `geprüft` | _Lilly_ | 30.11 | ☑ |
-| 2 | Klären: Welcher Dämmstoff ist «Insulation - plastic hard» (EPS, XPS, PIR)? | _Name_ | | ☐ |
+| 2 | Klären: Welcher Dämmstoff ist «Insulation - plastic hard» (EPS, XPS, PIR)? | _Lilly_ | | ☑ |
 | 3 | λ für Stahlbeton und Sperrholz in DIN EN ISO 10456 nachschlagen |_Lilly_ | 03.11. | ☑ (2.3 und 0.13 bestätigt) |
 | 4 | Grenzwert 0.28 selbst in GEG Anlage 1 nachlesen; Anlage 1 oder Anlage 7? | _Felix_ | 30.11.2026| ☑ GModG Anlage 1 Nr. 1.1 |
 | 5 | Luftschicht Kavitätsmauerwerk: ruhend oder belüftet? | | 03.11. | ☑ ruhend (DIN EN ISO 6946, 6.9.2 Anmerkung) |
