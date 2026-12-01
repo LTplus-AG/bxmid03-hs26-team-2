@@ -9,7 +9,7 @@ BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
 **Wann:** Nach dem Upload des IFC auf die CDE, Meilenstein Ende Phase 32, vor der Baueingabe.
 
 Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail nach und rechnet von Hand in Excel (siehe Prozessmodell IST/SOLL in `workflow/`).
-**Im Projekt konkret:** Im Modell `BIMcollab_Example_ARC.ifc` sind 70 Wände als Aussenwand markiert, keine hat einen U-Wert. 37 davon sind verdächtig; 23 heissen im Modell sogar «Foundation» bzw. «Foundation beam», sind also Fundamente. Allein die 22 «Limestone 100»-Fundamente machen 9.3 kW von 18.9 kW Transmissionswärmeverlust der Aussenwände aus. Ohne Prüfung geht dieser Fehler direkt in Energienachweis und Heizlast.
+**Im Projekt konkret:** Im Modell `BIMcollab_Example_ARC.ifc` sind 70 Wände als Aussenwand markiert, keine hat einen U-Wert. 37 davon sind verdächtig; 23 heissen im Modell sogar «Foundation» bzw. «Foundation beam», sind also Fundamente. Allein die 22 «Limestone 100»-Fundamente machen 9.7 kW von 18.6 kW Transmissionswärmeverlust der Aussenwände aus. Ohne Prüfung geht dieser Fehler direkt in Energienachweis und Heizlast.
 **Neu in v0.2:** Fehlt der U-Wert, berechnen wir ihn aus dem Wandaufbau der Bauphysik, schreiben ihn ins Modell und prüfen ihn mit IDS. So wird unser Soll-Prozess umgesetzt: **Bauphysik liefert Aufbau → U-Wert → Modell → IDS.**
 
 ## Input
@@ -59,27 +59,27 @@ BIMcollab_Example_ARC_mit_U.ifc laden: Analyze → Data validation → Run Valid
 ```
 
 ## Testfälle
-Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 28.11.2026 (IfcOpenShell 0.9.0.post1 (Colab)).
+Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 01.12.2026 (IfcOpenShell 0.9.0.post1 (Colab)).
 
 | Fall | Datei | Erwartet | Tatsächlich |
 |---|---|---|---|
 | Ausgangslage | `models/BIMcollab_Example_ARC.ifc` (ohne U) | 0 von 70 bestanden | 0 von 70 bestanden |
 | positiv | Kopie mit U aus `aufbau.csv`; Wandtyp «Timberframe» U = 0.169 | Timberframe bestanden | 8 von 70 bestanden (alle 8 Timberframe-Wände) |
-| negativ | gleiche Kopie, Timberframe mit 40 mm statt 140 mm Mineralwolle, U = 0.319 | Timberframe durchgefallen | 0 von 70 bestanden |
+| negativ | gleiche Kopie, Timberframe mit 40 mm statt 140 mm Mineralwolle, U = 0.320 | Timberframe durchgefallen | 0 von 70 bestanden |
 
 Ergebnis pro Wandtyp (positiver Fall):
-*facade plating nicht gerechnet (seperates Fassadenelement)
+Facade plating wird nicht gerechnet (separates Fassadenelement).
 
 | Wandtyp | Anzahl | U [W/(m²K)] | Ergebnis |
 |---|---|---|---|
 | Timberframe internal wall - limestone | 8 | 0.169 | bestanden |
-| Cavity wall masonry-limestone | 26 | 0.298 | durchgefallen |
+| Cavity wall masonry-limestone | 26 | 0.299 | durchgefallen |
 | Exterior wall, masonry + insulation 240mm | 2 | 0.308 | durchgefallen |
 | pl-iso-hsb 10-38-140-12 200 | 4 | 0.655 | durchgefallen |
-| Facade plating | 5 | nicht gerechnet | nicht gerechnet |
+| Facade plating | 5 | | nicht gerechnet |
 | Reinforced concrete (LB) | 1 | 3.022 | durchgefallen |
 | Stone - brick | 2 | 3.408 | durchgefallen |
-| Limestone 100 | 22 | 3.690 | durchgefallen |
+| Limestone 100 | 22 | 3.833 | durchgefallen |
 
 Die Rechnung **aller 8 Wandtypen**, Schicht für Schicht mit Quelle: `results/rechnungen_wandtypen.md`.
 
@@ -97,17 +97,17 @@ Wandtyp «Timberframe internal wall - limestone», von innen nach aussen:
 | Rse (= Rsi) | | | 0.130 | DIN EN ISO 6946 |
 | **Summe** | | | **5.907** | |
 
-U = 1 / 5.907 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»)..
+U = 1 / 5.907 = **0.169 W/(m²K)** ≤ 0.28 → bestanden. Das Notebook rechnet denselben Wert (Abschnitt 5, «Handrechnung als Kontrolle»).
 
 ### Bezug zu unserer Heizlast-Doku (DIN EN 12831)
-Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit Φ_T = A × (U + ΔU_TB) × f_x × Δθ für jede Aussenwand (ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K, A = Netto-Wandfläche aus dem Modell): **Φ_T der Aussenwände ≈ 18.9 kW** bei 743 m² Wandfläche. Davon fallen 9.3 kW auf die 22 verdächtigen «Limestone 100»-Wände: Ein falsches `IsExternal` verfälscht also auch die Heizlast.
+Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit Φ_T = A × (U + ΔU_TB) × f_x × Δθ für jede Aussenwand (ΔU_TB = 0.10, f_x = 1.0, Δθ = 32 K, A = Netto-Wandfläche aus dem Modell): **Φ_T der Aussenwände ≈ 18.6 kW** bei 726 m² Wandfläche. Davon fallen 9.7 kW auf die 22 verdächtigen «Limestone 100»-Wände: Ein falsches `IsExternal` verfälscht also auch die Heizlast.
 
 ## Grenzen und offene Punkte
 - **Schichtdicken und Reihenfolge sind Annahmen.** Im IFC hängen die Materialien als `IfcMaterialList` an der Wand, also ohne Dicken. Die Reihenfolge in `aufbau.csv` entspricht der Reihenfolge dieser Materialliste; IFC legt aber nicht fest, dass diese der Schichtfolge entspricht. Bei 6 Cavity walls und 2 pl-iso-hsb ist die Liste umgekehrt, was den U-Wert nicht ändert (keine stark belüftete Schicht). Die Schichtdicken sind so angenommen, dass sie die Wanddicke im Modell ergeben. Die Dämmstoffe sind als EPS bzw. Mineralwolle mit λD 0.035 angenommen. Mit einem besseren Dämmstoff (z.B. λ = 0.024 statt 0.036) ergäbe die Cavity wall U = 0.21 und würde bestehen.
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
 - **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
 - **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
-- **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Alternativ wäre GEG Anlage 7 (Höchstwerte bei Änderung bestehender Gebäude) möglich.
+- **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. «Wir nutzen ihn bewusst als Prüfwert (Entscheid vom 30.11.2026).»
 - Der U-Wert ohne Wärmebrücken wird geprüft; ΔU_TB (0.10) geht nur in die Heizlast ein.
 - Lokal getestet mit IfcOpenShell 0.9.0 und ifctester aus dem IfcOpenShell-Repository; in Colab läuft die im Notebook angegebene Version 0.9.0.post1.
 - Nur Wände; Dach, Boden, Fenster fehlen noch. BCF-Befund noch nicht automatisiert.
@@ -117,7 +117,7 @@ Prüfung «U-Wert vorhanden» mit IFC-Lite 5.3.1 im Browser an einer Testwand: `
 
 ## Arbeitsplan bis Dezember
 
-Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Notebook mit Ausgaben (Lauf 28.11.2026, 0 / 8 / 0 von 70), Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert.
+Stand nach dem Zwischenpitch (17.11.2026). aufbau.csv geprüft, Grenzwert entschieden, Notebook-Lauf 01.12.2026 (0 / 8 / 0 von 70), Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert.
 
 | Woche | Aufgabe | Wer | Ergebnis (prüfbar) |
 |---|---|---|---|
