@@ -1,7 +1,7 @@
 # Rechnungen U-Wert für alle Wandtypen
 
-Modell `models/BIMcollab_Example_ARC.ifc` (Original von unserem Dozenten), Aufbau `checks/aufbau.csv`, Stand 30.11.2026.
-Diese Datei wurde aus `aufbau.csv` erzeugt. Abgleich mit dem Notebook nach dem nächsten Lauf (KW 50).
+Modell `models/BIMcollab_Example_ARC.ifc` (Original von unserem Dozenten), Aufbau `checks/aufbau.csv`, Stand 01.12.2026.
+Diese Datei wurde aus `aufbau.csv` erzeugt. Abgleich mit dem Notebook nach dem nächsten Lauf (KW 50). → Stimmt mit dem Notebook-Lauf vom 01.12.2026 überein.
 
 **Rechenweg** nach DIN EN ISO 6946:2018-03:
 
@@ -33,7 +33,7 @@ Schichten jeweils **von innen nach aussen**. λ-Quellen in der Spalte «Quelle»
 | Stone - brick | 2 | 0.100 m | 0.293 | 3.408 | 3.4 | durchgefallen |
 | Reinforced concrete (LB) | 1 | 0.370 m | 0.331 | 3.022 | 3.0 | durchgefallen |
 
-Summe: 8 Aussenwände bestanden (Timberframe), 57 durchgefallen, 5 nicht gerechnet (Facade plating). IDS-Prüfung der Modellkopie: erwartet 8 von 70 bestanden (Facade plating ohne U-Wert fällt im IDS durch), Bestätigung mit dem nächsten Notebook-Lauf.
+Summe: 8 Aussenwände bestanden (Timberframe), 57 durchgefallen, 5 nicht gerechnet (Facade plating). IDS-Prüfung der Modellkopie: erwartet 8 von 70 bestanden (Facade plating ohne U-Wert fällt im IDS durch).
 
 ## Cavity wall masonry-limestone
 
