@@ -3,7 +3,7 @@
 Unser Prozessmodell IST/SOLL (Abgabe 19.10.):
 [`Team_2_U-Wert_Prozess_Ist_Soll.drawio.pdf`](Team_2_U-Wert_Prozess_Ist_Soll.drawio.pdf)
 
-## Wo unser MVP im SOLL-Prozess vorkommt
+## MVP v0.1: Wo die Prüfung im SOLL-Prozess vorkommt
 
 1. Der Auftraggeber stellt die IDS bereit → `requirements/Team2_U-Wert.ids`
 2. Der Architekt erfasst die U-Werte im Modell und lädt das IFC auf die CDE.
