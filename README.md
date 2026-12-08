@@ -145,8 +145,8 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Ent
 | KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | Felix | ✓ erledigt 02.12.2026: 8 von 70 und 0 von 70, Belege in `results/` |
 | KW 50 | Befund an den Architekten: 38 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | Lilly | ✓ erledigt, `results/befund_isexternal.csv` |
 | KW 50 | Zweite Handrechnung (Cavity wall) im README ergänzen | Lilly | ✓ erledigt, Tabelle im README |
-| KW 51 (14.12. bis 20.12.) | Poster erstellen | | `poster/` |
-| KW 51 | Schlusspitch auf 8 Minuten kürzen und einmal mit Stoppuhr proben | | Probe ≤ 8 min |
+| KW 51 (14.12. bis 20.12.) | Poster erstellen | Lilly und Felix | `poster/` |
+| KW 51 | Schlusspitch auf 8 Minuten kürzen und einmal mit Stoppuhr proben | Lilly und Felix | Probe ≤ 8 min |
 | KW 51 | `KI_USAGE.md` und `PROJEKTSTAND.md` nachführen, Pull Request ans Team-Repo | | PR offen |
 
 **Ausserhalb des MVP (Ausblick):** Dach, Boden, Fenster; BCF-Befund automatisch erzeugen.
