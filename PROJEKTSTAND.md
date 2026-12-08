@@ -6,7 +6,6 @@ Stand: **08.12.2026**
 Diese Datei beantwortet drei Fragen: **Wo stehen wir? Was liegt wo? Was ist noch offen?**
 
 ---
-
 ## 1. Worum es geht (in 3 Sätzen)
 
 Die Bauphysik braucht für den Energienachweis die U-Werte der Aussenwände. Heute fehlen sie im IFC-Modell, darum wird per Telefon nachgefragt und in Excel gerechnet.
@@ -160,7 +159,7 @@ Gegenprobe IFC-Lite 7.5.0 (02.12.2026): gleiche Ergebnisse wie das Notebook (8 v
 | 7 | 38 verdächtige Aussenwände: Befund für den Architekten formulieren (`IsExternal`) | _Lilly_ | 28.11.26| ☑ |
 | 8 | `KI_USAGE.md` korrigieren («Grenzwerte selber ausgedacht» stimmt nicht mehr) und ergänzen | _Felix_ | | ☑ |
 | 9 | Notebook selbst einmal in Colab laufen lassen und Ergebnis vergleichen | _Lilly_ | | ☑ |
-| 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Name_ | | ☐ |
+| 10 | Dateien v0.2 in unsere Kopie hochladen und Pull Request an das Team-Repo | _Lilly_ | 08.12.26 | ☑ PR offen |
 | 10b | GitHub-Kopie aufräumen: eine Ordnerstruktur wie Vorlage, keine Versionsordner, keine leeren Platzhalterdateien | _Lilly_ | 28.11.26| ☑ |
 | 10c | Gegenprobe IFC-Lite mit `BIMcollab_Example_ARC_mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70), Berichte in `results/` | _Felix_ | 02.12.26 | ☑ 8 von 70 und 0 von 70 |
 | 11 | Ausblick: Dach, Boden, Fenster; BCF-Befund automatisch erzeugen | | | ☐ |
