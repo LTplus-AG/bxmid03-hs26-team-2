@@ -9,7 +9,7 @@ BFH Minor BXMid03 «Data Management und BIM», HS 2026/27.
 **Wann:** Nach dem Upload des IFC auf die CDE, Meilenstein Ende Phase 32, vor der Baueingabe.
 
 Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail nach und rechnet von Hand in Excel (siehe Prozessmodell IST/SOLL in `workflow/`).
-**Im Projekt konkret:** Im Modell `BIMcollab_Example_ARC.ifc` sind 70 Wände als Aussenwand markiert, keine hat einen U-Wert. 37 davon sind verdächtig; 23 heissen im Modell sogar «Foundation» bzw. «Foundation beam», sind also Fundamente. Allein die 22 «Limestone 100»-Fundamente machen 9.7 kW von 18.6 kW Transmissionswärmeverlust der Aussenwände aus. Ohne Prüfung geht dieser Fehler direkt in Energienachweis und Heizlast.
+**Im Projekt konkret:** Im Modell `BIMcollab_Example_ARC.ifc` sind 70 Wände als Aussenwand markiert, keine hat einen U-Wert. 38 davon sind verdächtig; 23 heissen im Modell sogar «Foundation» bzw. «Foundation beam», sind also Fundamente. Allein die 22 «Limestone 100»-Fundamente machen 9.7 kW von 18.6 kW Transmissionswärmeverlust der Aussenwände aus. Ohne Prüfung geht dieser Fehler direkt in Energienachweis und Heizlast.
 **Neu in v0.2:** Fehlt der U-Wert, berechnen wir ihn aus dem Wandaufbau der Bauphysik, schreiben ihn ins Modell und prüfen ihn mit IDS. So wird unser Soll-Prozess umgesetzt: **Bauphysik liefert Aufbau → U-Wert → Modell → IDS.**
 
 ## Input
@@ -32,7 +32,8 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 - `results/u_wert_aussenwaende_negativfall.csv`: dasselbe für den Negativfall
 - `requirements/Team2_U-Wert_Aussenwand.ids`: die Prüfregel, auch in IFC-Lite ladbar
 - lokal (nicht im Repository, je ca. 18 MB): `BIMcollab_Example_ARC_mit_U.ifc` und `..._negativ.ifc`
-- `results/befund_isexternal.csv`: Befund an den Architekten, 37 verdächtige Aussenwände mit GlobalId (23 Fundamente, 8 «internal», 7 zu dünn)
+- `results/befund_isexternal.csv`: Befund an den Architekten, 38 verdächtige Aussenwände mit GlobalId (23 Fundamente, 8 «internal», 7 zu dünn)
+- `results/ifclite_gegenprobe_mit_U.png`, `results/ifclite_gegenprobe_negativ.png`: Gegenprobe in IFC-Lite
 
 ## Setup
 - **Variante A (empfohlen): Google Colab im Browser**, nichts installieren, Google-Konto nötig
@@ -55,7 +56,7 @@ Variante B (lokal):
 
 Gegenprobe in IFC-Lite (nur die Regel, ohne Berechnung):
 requirements/Team2_U-Wert_Aussenwand.ids zusammen mit der erzeugten Kopie
-BIMcollab_Example_ARC_mit_U.ifc laden: Analyze → Data validation → Run Validation
+BIMcollab_Example_ARC_mit_U.ifc laden: Analysieren → Datenvalidierung → IDS-Validierung → Validierung ausführen
 ```
 
 ## Testfälle
@@ -67,8 +68,11 @@ Gleiche Regel (IDS, Grenzwert 0.28), nur die Daten ändern sich. Lauf vom 01.12.
 | positiv | Kopie mit U aus `aufbau.csv`; Wandtyp «Timberframe» U = 0.169 | Timberframe bestanden | 8 von 70 bestanden (alle 8 Timberframe-Wände) |
 | negativ | gleiche Kopie, Timberframe mit 40 mm statt 140 mm Mineralwolle, U = 0.320 | Timberframe durchgefallen | 0 von 70 bestanden |
 
+**Gegenprobe IFC-Lite 7.5.0 (02.12.2026):** gleiches Ergebnis wie das Notebook, Kopie mit U 8 von 70, Negativ-Kopie 0 von 70. Belege: `results/README.md`.
+
 Ergebnis pro Wandtyp (positiver Fall):
 Facade plating wird nicht gerechnet (separates Fassadenelement).
+In der IDS-Prüfung fallen 62 Wände durch: 57 mit zu hohem U und die 5 «Facade plating» ohne U-Wert (die IDS verlangt bei jeder Aussenwand einen U-Wert).
 
 | Wandtyp | Anzahl | U [W/(m²K)] | Ergebnis |
 |---|---|---|---|
@@ -119,7 +123,7 @@ Mit den berechneten U-Werten rechnet das Notebook wie in unserer Projektarbeit �
 - **Schichtdicken und Reihenfolge sind Annahmen.** Im IFC hängen die Materialien als `IfcMaterialList` an der Wand, also ohne Dicken. Die Reihenfolge in `aufbau.csv` entspricht der Reihenfolge dieser Materialliste; IFC legt aber nicht fest, dass diese der Schichtfolge entspricht. Bei 6 Cavity walls und 2 pl-iso-hsb ist die Liste umgekehrt, was den U-Wert nicht ändert (keine stark belüftete Schicht). Die Schichtdicken sind so angenommen, dass sie die Wanddicke im Modell ergeben. Die Dämmstoffe sind als EPS bzw. Mineralwolle mit λD 0.035 angenommen. Mit einem besseren Dämmstoff (z.B. λ = 0.024 statt 0.036) ergäbe die Cavity wall U = 0.21 und würde bestehen.
 - **Luftschicht im Kavitätsmauerwerk:** gilt nach DIN EN ISO 6946, 6.9.2 Anmerkung, als ruhend (offene Stossfugen sind keine Lüftungsöffnungen).
 - **Homogene Schichten (mit Absprache):** Alle Schichten werden als homogen gerechnet, Holzständer in den Dämmschichten (Timberframe, pl-iso-hsb) werden nicht berücksichtigt. Das Modell enthält ohnehin keine Ständeranteile. Eine genauere Berechnung wäre nach DIN EN ISO 6946, 6.7.2 (inhomogene Schicht) möglich, ist aber nicht Teil des MVP. Folge: Bei der Timberframe-Wand ist U etwas zu günstig.
-- **37 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
+- **38 von 70 Aussenwänden sind verdächtig** (22 × «Limestone 100» mit 100 mm, 1 × «Foundation beam» aus Stahlbeton, 8 × «Timberframe *internal* wall», 5 × 50 mm «Facade plating», 2 × 100 mm Ziegel). Hier muss der Architekt `IsExternal` bzw. die Modellierung klären.
 - **Grenzwert 0.28** ist der Referenzwert des GModG für den Neubau-Nachweis, kein fester Höchstwert pro Bauteil. Wir nutzen ihn bewusst als Prüfwert (Entscheid vom 30.11.2026).
 - Der U-Wert ohne Wärmebrücken wird geprüft; ΔU_TB (0.10) geht nur in die Heizlast ein.
 - Lokal getestet mit IfcOpenShell 0.9.0 und ifctester aus dem IfcOpenShell-Repository; in Colab läuft die im Notebook angegebene Version 0.9.0.post1.
@@ -130,17 +134,17 @@ Prüfung «U-Wert vorhanden» mit IFC-Lite 5.3.1 im Browser an einer Testwand: `
 
 ## Arbeitsplan bis Dezember
 
-Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert, `aufbau.csv` geprüft (30.11.), Grenzwert entschieden (GModG Anlage 1 Nr. 1.1), Notebook neu gelaufen (Lauf 01.12.2026, 0 / 8 / 0 von 70).
+Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Entscheid homogene Schichten (Absprache mit Dozent), Problem im Projektkontext konkretisiert, `aufbau.csv` geprüft (30.11.), Grenzwert entschieden (GModG Anlage 1 Nr. 1.1), Notebook neu gelaufen (Lauf 01.12.2026, 0 / 8 / 0 von 70), Gegenprobe IFC-Lite mit beiden Kopien (02.12.2026), Befund an den Architekten, zweite Handrechnung.
 
 | Woche | Aufgabe | Wer | Ergebnis (prüfbar) |
 |---|---|---|---|
-| KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` |Felix und Lilly | alle 23 Zeilen «geprüft» |
-| KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | Lilly | Entscheid in `anforderung.md` |
-| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert). Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | Felix | Entscheid in `anforderung.md` |
+| KW 49 (30.11. bis 06.12.) | `aufbau.csv` prüfen: jede Zeile Quelle kontrollieren, `Status` auf `geprüft` | Felix und Lilly | ✓ erledigt 30.11., alle 23 Zeilen geprüft |
+| KW 49 | Dämmstoff «Insulation - plastic hard» festlegen (EPS, XPS oder PIR) und begründen | Lilly | ✓ erledigt (EPS, λD 0.035), Entscheid in `anforderung.md` |
+| KW 49 | Grenzwert klären: GEG Anlage 1 (Referenzwert) oder Anlage 7 (Höchstwert). Grenzwert GModG Anlage 1 Nr. 1.1 eintragen | Felix | ✓ erledigt, Entscheid in `anforderung.md` |
 | KW 50 (07.12. bis 13.12.) | Notebook neu laufen lassen, falls sich Aufbau oder Grenzwert ändern | | `results/` aktuell, Lauf datiert |
-| KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | | Berichte in `results/` |
-| KW 50 | Befund an den Architekten: 37 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | | Befundliste in `results/` |
-| KW 50 | Zweite Handrechnung (Cavity wall) im README ergänzen | | Tabelle im README |
+| KW 50 | Gegenprobe IFC-Lite mit `..._mit_U.ifc` (erwartet 8 von 70) und `..._negativ.ifc` (erwartet 0 von 70) | Felix | ✓ erledigt 02.12.2026: 8 von 70 und 0 von 70, Belege in `results/` |
+| KW 50 | Befund an den Architekten: 38 verdächtige Aussenwände, davon 23 Fundamente, mit GlobalId | Lilly | ✓ erledigt, `results/befund_isexternal.csv` |
+| KW 50 | Zweite Handrechnung (Cavity wall) im README ergänzen | Lilly | ✓ erledigt, Tabelle im README |
 | KW 51 (14.12. bis 20.12.) | Poster erstellen | | `poster/` |
 | KW 51 | Schlusspitch auf 8 Minuten kürzen und einmal mit Stoppuhr proben | | Probe ≤ 8 min |
 | KW 51 | `KI_USAGE.md` und `PROJEKTSTAND.md` nachführen, Pull Request ans Team-Repo | | PR offen |
@@ -148,7 +152,7 @@ Stand nach dem Zwischenpitch (17.11.2026). Seither erledigt: Repo bereinigt, Ent
 **Ausserhalb des MVP (Ausblick):** Dach, Boden, Fenster; BCF-Befund automatisch erzeugen.
 
 ## Team
-Wer hat was beigetragen? (Commits zeigen es, hier kurz zusammenfassen)
+Wer hat was beigetragen? 
 | Person | Beitrag |
 |---|---|
 | Felix | Notebook, IDS, Gegenprobe IFC-Lite|
