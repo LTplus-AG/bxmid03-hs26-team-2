@@ -45,6 +45,8 @@ Heute kommt das IFC **ohne U-Werte**. Die Bauphysik fragt per Telefon oder Mail 
 Variante A (Colab):
 1. checks/Team2_U-Wert_Berechnung.ipynb auf GitHub öffnen
 2. Oben auf «In Colab öffnen» klicken
+   Falls «Notebook nicht gefunden» erscheint (Team-Repo noch ohne Notebook, bis der Pull Request übernommen ist): direkt aus unserer Kopie öffnen,
+   https://colab.research.google.com/github/puderzuckerimschnee-max/bxmid03-hs26-team-2/blob/main/checks/Team2_U-Wert_Berechnung.ipynb
 3. Menü «Laufzeit» → «Alle ausführen» (beim ersten Mal «Trotzdem ausführen» bestätigen)
 4. Modell und aufbau.csv werden automatisch von GitHub geladen
 5. Ergebnis in Abschnitt 6 (pro Wand), 8 (IDS) und 9 (Negativfall) ablesen; Export der CSV in Abschnitt 11
