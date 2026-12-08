@@ -1,7 +1,7 @@
 # Rechnungen U-Wert für alle Wandtypen
 
-Modell `models/BIMcollab_Example_ARC.ifc` (Original von unserem Dozenten), Aufbau `checks/aufbau.csv`, Stand 01.12.2026.
-Diese Datei wurde aus `aufbau.csv` erzeugt. Abgleich mit dem Notebook nach dem nächsten Lauf (KW 50). → Stimmt mit dem Notebook-Lauf vom 01.12.2026 überein.
+Modell `models/BIMcollab_Example_ARC.ifc` (Original von Louis), Aufbau `checks/aufbau.csv`, Stand 01.12.2026.
+Diese Datei wurde aus `aufbau.csv` erzeugt und stimmt mit dem Notebook-Lauf vom 01.12.2026 überein.
 
 **Rechenweg** nach DIN EN ISO 6946:2018-03:
 
