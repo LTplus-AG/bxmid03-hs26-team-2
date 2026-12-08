@@ -26,7 +26,7 @@ Quelle: `models/BIMcollab_Example_ARC.ifc` (IFC2X3, Längen in mm). Das Notebook
 
 **Was das Modell nicht hat:** die Dicke jeder einzelnen Schicht und die λ-Werte. Darum braucht es Schritt 2.
 
-Zusätzlich markiert das Notebook verdächtige Aussenwände: «internal» im Typnamen oder dünner als 15 cm (37 von 70 Wänden).
+Zusätzlich markiert das Notebook verdächtige Aussenwände: «internal» im Typnamen oder dünner als 15 cm (37 von 70 Wänden). Im Befund an den Architekten kommt der «Foundation beam» (370 mm Stahlbeton) dazu, der laut Name ein Fundament ist: insgesamt 38.
 
 ---
 
