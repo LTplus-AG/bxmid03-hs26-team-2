@@ -75,7 +75,7 @@ poster/
   Team2_Pitch_Felix_Lilly.pdf     Folien Zwischenpitch
   Auf_einem_Blick.mp4             Kurzvideo Übersicht
   Gegenprobe_IFC-Lite_Poster_kurz.mp4   Bildschirmaufnahme Gegenprobe
-                                   Poster_03.12_FelixundLilly.pdf  digitales Poster
+Poster_03.12_FelixundLilly.pdf  digitales Poster
 ```
 
 **Wo liegt was online?**
